@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greyhound · Collateral Intelligence</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Boot splash -->
+  <div id="gh-splash">
+    <img src="assets/logo.png" alt="GREYHOUND">
+  </div>
+
+  <div id="root"></div>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Mock data (plain globals, loaded before app) -->
+  <script src="data/mockData.js"></script>
+
+  <!-- App -->
+  <script type="text/babel" src="src/app.jsx"></script>
+
+  <script>
+    (function () {
+      var s = document.getElementById('gh-splash');
+      if (!s) return;
+      s.addEventListener('animationend', function (e) {
+        if (e.animationName === 'ghSplashOut') s.classList.add('gh-done');
+      });
+      setTimeout(function () { s.classList.add('gh-done'); }, 3200);
+    })();
+  </script>
+
+</body>
+</html>
